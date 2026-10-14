@@ -2,7 +2,7 @@
 shopt -s -o nounset
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROMPTS_DIR="${HOME}/.config/Code/User/prompts"
+INSTRUCTIONS_DIR="${HOME}/.copilot/instructions"
 
 GREEN='\033[0;32m'
 RED='\033[0;31m'
@@ -24,11 +24,11 @@ install_global_instructions() {
 		python.instructions.md
 	)
 
-	mkdir -p "${PROMPTS_DIR}"
+	mkdir -p "${INSTRUCTIONS_DIR}"
 
 	for f in "${files[@]}"; do
 		local src="${SCRIPT_DIR}/instructions/${f}"
-		local dst="${PROMPTS_DIR}/${f}"
+		local dst="${INSTRUCTIONS_DIR}/${f}"
 		if [[ ! -f "${dst}" ]] || ! diff -q "${src}" "${dst}" > /dev/null 2>&1; then
 			if [[ -f "${dst}" ]]; then
 				cp "${dst}" "/tmp/${f}.bak"
