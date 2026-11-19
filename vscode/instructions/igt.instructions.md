@@ -42,3 +42,11 @@ applyTo: 'tests/**/*.{c,h}|lib/**/*.{c,h}|benchmarks/**/*.{c,h}|tools/**/*.{c,h}
 
 **Kernel Interface Compatibility:**
 * Tests that exercise kernel uapi, sysfs, or debugfs interfaces must include fallback paths for older stable kernels when a newer interface may not be present.
+
+**Reviewing Patches and Commits:**
+* When reviewing IGT patches or commits, also check for compilation errors on other architectures, including x86 32-bit (i386), ARM 32-bit (armhf), and ARM 64-bit (aarch64). Watch for:
+  * Format specifiers for 64-bit types: use `PRIu64`/`PRIx64`/`PRId64` (from `<inttypes.h>`) for `uint64_t`/`int64_t`, `%zu`/`%zd` for `size_t`/`ssize_t`, never `%lu`/`%ld`.
+  * Pointer and integer casts: cast through `(uintptr_t)` / `to_user_pointer()` / `from_user_pointer()` instead of `(uint64_t)ptr` or `(void *)u64`.
+  * Assumptions that `long`, `size_t`, or pointers are 64 bits wide; overflow in shifts or constants (use `1ULL << n`, `BIT_ULL()`).
+  * 64-bit division on 32-bit targets; architecture-specific headers, intrinsics, or inline assembly lacking guards.
+
