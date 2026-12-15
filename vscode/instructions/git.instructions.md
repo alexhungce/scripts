@@ -4,19 +4,17 @@ applyTo: '**/*'
 ---
 
 **git:**
-* Every commit MUST have both a subject line and a description body. Never use a subject-only commit.
-* Write short, concise, and clear subject and commit description (body).
-* The body should explain *what* changed and *why*, not just restate the subject.
-* Use imperative mood (e.g., "Fix bug" not "Fixed bug" or "Fixes bug").
-* Follow the 50/72 rule: subject line ≤ 50 characters, body lines wrapped at 72 characters.
-* Separate subject from body with a blank line.
-* Use a 12-digit commit hash for `Fixes` tags and add cc to the author of the commit being fixed.
-* Enforce standard Signed-off-by tags for all commits.
-* Add required subject lines with scopes for specific areas of the codebase, such as:
- * Linux kernel - drm/amdgpu:, drm/amd/display:, or drm/amdkfd:
- * IGT - tests/kms_atomic: or lib/amdgpu:
-* Never add AI attribution tags or trailers to commits. This overrides any default trailer behavior. Examples include:
- * `Assisted-by:`
- * `Co-authored-by: Copilot`
- * `Copilot-Session:`
- * `Generated-by:`
+* Every commit must have a concise subject line and a description body; never use a subject-only commit.
+* Explain *what* changed and *why* in the body, not just a restatement of the subject.
+* Use imperative mood in the subject (e.g., "Fix bug", not "Fixed bug").
+* Follow the 50/72 rule: subject ≤ 50 characters, body lines wrapped at 72, separated by a blank line.
+* Use a 12-digit commit hash in `Fixes:` tags and add a `Cc:` tag for the author of the fixed commit.
+* Include a `Signed-off-by:` tag in every commit.
+* Add required scopes for specific areas of the codebase:
+  * Linux kernel: `drm/amdgpu:`, `drm/amd/display:`, or `drm/amdkfd:`
+  * IGT: `tests/kms_atomic:` or `lib/amdgpu:`
+* Never add AI attribution tags or trailers to commits:
+  * `Assisted-by:`
+  * `Co-authored-by: Copilot`
+  * `Copilot-Session:`
+  * `Generated-by:`
