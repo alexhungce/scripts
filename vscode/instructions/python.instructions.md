@@ -4,7 +4,6 @@ applyTo: '**/*.py'
 ---
 
 **Python:**
-* Write clean, modern Python 3; follow PEP 8 (4-space indentation, 88-column line length).
-* Assume `uv` is used for virtual environment and package management.
+* Write clean, modern Python 3 with 4-space indentation and 88-column lines.
 * Use type hints for function signatures.
-* Structure scripts so they execute cleanly inside `uv` virtual environments when called from bash.
+* Use `uv` for virtual environments and package management; run scripts with `uv run` from bash.
